@@ -1,0 +1,76 @@
+# 🤖 Bark AI Lead Generation Agent --> AutoLead AI
+
+An AI-powered autonomous system that discovers, evaluates, and generates personalized responses for service leads from Bark.com.
+
+---
+
+## 🚀 Overview
+
+This project is a **Proof-of-Concept (PoC) AI Agent** designed to automate the process of:
+
+- 🔍 Discovering service leads
+- 🧠 Evaluating lead quality using AI
+- ✍️ Generating personalized pitches
+- ⚙️ Managing workflow using an agent-based architecture
+- 🎨 Displaying results through a Streamlit UI
+
+The system combines **browser automation + LLM intelligence + agent orchestration** to simulate a real-world lead generation pipeline.
+
+---
+
+## 🧠 Architecture
+
+[Playwright Scraper]
+↓
+[Lead Scoring Agent (Groq LLM)]
+↓
+[Decision Node (Score > 0.8)]
+↓
+[Pitch Generator Agent]
+↓
+[Streamlit UI Dashboard]
+
+
+---
+
+## ⚙️ Tech Stack
+
+| Technology        | Purpose |
+|------------------|--------|
+| Python           | Core programming language |
+| Playwright       | Browser automation & scraping |
+| LangChain        | LLM integration |
+| LangGraph        | Multi-agent workflow orchestration |
+| Groq API (LLaMA3)| Fast LLM inference |
+| Streamlit        | Frontend UI |
+| Pydantic         | Data structuring |
+
+---
+
+## ✨ Features
+
+### 🔍 1. Autonomous Scraping
+- Logs into Bark.com
+- Navigates to dashboard
+- Extracts lead information dynamically
+- Mimics human behavior:
+  - Random delays
+  - Mouse movement
+  - Scrolling
+
+---
+
+### 🧠 2. AI Lead Qualification
+Each lead is evaluated based on:
+
+- Title
+- Description
+- Budget
+- Location
+
+#### Output:
+```json
+{
+  "score": 0.0 - 1.0,
+  "reason": "short explanation"
+}

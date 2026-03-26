@@ -1,0 +1,8 @@
+streamlit
+langchain
+langchain-community
+langchain-core
+langchain-groq
+playwright
+python-dotenv
+pydantic

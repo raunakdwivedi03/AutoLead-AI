@@ -1,8 +1,18 @@
-from typing import TypedDict, List, Dict
+from typing import TypedDict, List
 
-class LeadState(TypedDict):
-    leads: List[Dict]
-    current_lead: Dict
+class Lead(TypedDict):
+    name: str
+    email: str
+    phone: str
+    description: str
+    source_url: str
+
+class AgentState(TypedDict):
+    url: str
+    raw_html: str
+    leads: List[Lead]
+    current_lead: Lead
     score: float
     reason: str
     pitch: str
+    all_results: list

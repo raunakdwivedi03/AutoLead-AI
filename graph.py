@@ -1,36 +1,38 @@
 from langgraph.graph import StateGraph, END
-from state import LeadState
-from scraper import scrape_leads
-from nodes import lead_iterator, scoring_agent, pitch_agent, decision_agent
-
-
-def scraper_node(state):
-    leads = scrape_leads()
-    return {"leads": leads}
-
-
-builder = StateGraph(LeadState)
-
-builder.add_node("scraper", scraper_node)
-builder.add_node("iterator", lead_iterator)
-builder.add_node("scoring", scoring_agent)
-builder.add_node("pitch", pitch_agent)
-
-builder.set_entry_point("scraper")
-
-builder.add_edge("scraper", "iterator")
-builder.add_edge("iterator", "scoring")
-
-builder.add_conditional_edges(
-    "scoring",
-    decision_agent,
-    {
-        "pitch": "pitch",
-        "skip": "iterator",
-        "end": END
-    }
+from state import AgentState
+from nodes import (
+    scrape_node, score_node, decision_node,
+    pitch_node, low_quality_node
 )
 
-builder.add_edge("pitch", "iterator")
+def build_graph():
+    g = StateGraph(AgentState)
 
-graph = builder.compile()
+    # Add nodes
+    g.add_node("scrape",         scrape_node)
+    g.add_node("score",          score_node)
+    g.add_node("generate_pitch", pitch_node)
+    g.add_node("low_quality",    low_quality_node)
+
+    # Set entry
+    g.set_entry_point("scrape")
+
+    # Edges
+    g.add_edge("scrape", "score")
+
+    # Conditional — score >= 0.5 → pitch, else → low_quality
+    g.add_conditional_edges(
+        "score",
+        decision_node,
+        {
+            "generate_pitch": "generate_pitch",
+            "low_quality":    "low_quality",
+        }
+    )
+
+    g.add_edge("generate_pitch", END)
+    g.add_edge("low_quality",    END)
+
+    return g.compile()
+
+graph = build_graph()
